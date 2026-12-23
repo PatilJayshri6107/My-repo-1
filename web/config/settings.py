@@ -1,8 +1,9 @@
+import os
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = "replace-this-with-a-client-approved-secret-key"
+SECRET_KEY = os.environ.get("DJANGO_SECRET_KEY")
 DEBUG = True
 ALLOWED_HOSTS = []
 
@@ -68,3 +69,5 @@ STATIC_URL = "static/"
 STATICFILES_DIRS = [BASE_DIR / "static"]
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
